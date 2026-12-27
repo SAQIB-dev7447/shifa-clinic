@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -31,8 +32,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-white text-[#141816] antialiased selection:bg-emerald-500/20 selection:text-emerald-900">
+      <body className="bg-white pb-20 text-[#141816] antialiased selection:bg-emerald-500/20 selection:text-emerald-900 md:pb-0">
         {children}
+        <MobileBottomNav />
       </body>
     </html>
   );
