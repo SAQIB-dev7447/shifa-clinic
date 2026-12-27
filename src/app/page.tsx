@@ -50,7 +50,7 @@ export default function HomePage() {
       <HeroSection onBookClick={() => setBookingOpen(true)} />
 
       {/* Overlapping Sheet Container that glides smoothly over the sticky Hero */}
-      <div className="relative z-10 rounded-t-[26px] bg-white shadow-[0_-24px_60px_-15px_rgba(16,24,20,0.22)] sm:rounded-t-[36px]">
+      <div className="relative z-10 overflow-x-hidden rounded-t-[26px] bg-white shadow-[0_-24px_60px_-15px_rgba(16,24,20,0.22)] sm:rounded-t-[36px]">
         <ProcessBar />
         <StatsClinicSection />
         <AboutSection onBookClick={() => setBookingOpen(true)} />

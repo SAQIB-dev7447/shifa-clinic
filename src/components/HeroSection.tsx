@@ -163,16 +163,16 @@ export default function HeroSection({ onBookClick }: HeroSectionProps) {
           {/* Brand Logo */}
           <Link
             href="/"
-            className={`hero-nav-animate flex shrink-0 items-center gap-2 transition-colors sm:gap-2.5 ${
+            className={`hero-nav-animate flex min-w-0 shrink items-center gap-1.5 transition-colors sm:gap-2.5 ${
               isScrolled ? "text-[#141816]" : "text-white"
             }`}
           >
             <img
               src="/images/clinic-logo.png"
               alt="Shifa Homoeopathic Clinic Logo"
-              className="h-8 w-8 shrink-0 rounded-full border border-white/40 bg-white/95 object-contain p-0.5 shadow-sm sm:h-9 sm:w-9"
+              className="h-7 w-7 shrink-0 rounded-full border border-white/40 bg-white/95 object-contain p-0.5 shadow-sm sm:h-9 sm:w-9"
             />
-            <span className="whitespace-nowrap text-[15.5px] font-semibold tracking-tight sm:text-xl">
+            <span className="truncate whitespace-nowrap text-[14px] font-semibold tracking-tight sm:text-xl">
               Shifa Homoeopathic
             </span>
           </Link>
@@ -209,11 +209,11 @@ export default function HeroSection({ onBookClick }: HeroSectionProps) {
           </nav>
 
           {/* Right CTA & Mobile Menu Toggle */}
-          <div className="hero-nav-animate flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <div className="hero-nav-animate flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <button
               type="button"
               onClick={onBookClick}
-              className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full px-3.5 py-2 text-[12px] font-semibold shadow-sm transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-[13px] ${
+              className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full px-3 py-1.5 text-[11.5px] font-semibold shadow-sm transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] sm:px-5 sm:py-2.5 sm:text-[13px] ${
                 isScrolled
                   ? "bg-[#141816] text-white hover:bg-[#10b981]"
                   : "bg-white text-[#141816] hover:bg-emerald-50"
@@ -359,7 +359,7 @@ export default function HeroSection({ onBookClick }: HeroSectionProps) {
             </div>
 
             {/* Right Column: Condition Tag Pills */}
-            <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-start sm:gap-2.5 sm:overflow-visible sm:pb-0 lg:col-span-6 lg:justify-end">
+            <div className="no-scrollbar flex w-full min-w-0 flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-start sm:gap-2.5 sm:overflow-visible sm:pb-0 lg:col-span-6 lg:justify-end">
               {HERO_TAGS.map((tag, idx) => {
                 const isSelected = currentSlide.tag === tag;
                 return (

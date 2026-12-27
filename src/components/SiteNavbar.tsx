@@ -18,13 +18,13 @@ export default function SiteNavbar({ onBookClick }: SiteNavbarProps) {
     <header className="sticky top-0 z-40 border-b border-[#e6ebe8] bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link href="/" className="flex shrink-0 items-center gap-2 text-[#141816] sm:gap-2.5">
+        <Link href="/" className="flex min-w-0 shrink items-center gap-1.5 text-[#141816] sm:gap-2.5">
           <img
             src="/images/clinic-logo.png"
             alt="Shifa Homoeopathic Clinic Logo"
-            className="h-8 w-8 shrink-0 rounded-full border border-[#e3e8e5] bg-white object-contain p-0.5 shadow-xs sm:h-9 sm:w-9"
+            className="h-7 w-7 shrink-0 rounded-full border border-[#e3e8e5] bg-white object-contain p-0.5 shadow-xs sm:h-9 sm:w-9"
           />
-          <span className="whitespace-nowrap text-[15.5px] font-semibold tracking-tight sm:text-xl">
+          <span className="truncate whitespace-nowrap text-[14px] font-semibold tracking-tight sm:text-xl">
             Shifa Homoeopathic
           </span>
         </Link>
@@ -53,11 +53,11 @@ export default function SiteNavbar({ onBookClick }: SiteNavbarProps) {
         </nav>
 
         {/* Right CTA & Mobile Menu Toggle */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
             onClick={onBookClick}
-            className="shrink-0 whitespace-nowrap cursor-pointer rounded-full bg-[#141816] px-3.5 py-2 text-[12px] font-semibold text-white shadow-xs transition hover:bg-[#10b981] sm:px-5 sm:py-2.5 sm:text-[13px]"
+            className="shrink-0 whitespace-nowrap cursor-pointer rounded-full bg-[#141816] px-3 py-1.5 text-[11.5px] font-semibold text-white shadow-xs transition hover:bg-[#10b981] sm:px-5 sm:py-2.5 sm:text-[13px]"
           >
             Book a Call
           </button>

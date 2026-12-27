@@ -259,7 +259,7 @@ export default function FooterSection() {
           ref={watermarkRef}
           className="mt-10 select-none overflow-hidden text-center sm:mt-12"
         >
-          <span className="block bg-gradient-to-b from-[#d8dedb] to-[#edf1ef] bg-clip-text text-[11vw] font-bold leading-[0.92] tracking-[-0.04em] text-transparent sm:text-[108px] lg:text-[142px]">
+          <span className="block bg-gradient-to-b from-[#d8dedb] to-[#edf1ef] bg-clip-text text-[8.5vw] font-bold leading-[0.95] tracking-[-0.04em] text-transparent sm:text-[96px] lg:text-[132px]">
             Shifa Homoeopathic
           </span>
         </div>
