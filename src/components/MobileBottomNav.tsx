@@ -29,7 +29,7 @@ export default function MobileBottomNav() {
       aria-label="Mobile Floating Navigation"
       className="fixed inset-x-3 bottom-3 z-40 md:hidden"
     >
-      <div className="mx-auto flex max-w-md items-center justify-between gap-0.5 rounded-full border border-[#dce3df]/90 bg-white/92 p-1.5 shadow-[0_14px_38px_-10px_rgba(16,24,20,0.24)] backdrop-blur-lg">
+      <div className="mx-auto flex max-w-md items-center justify-between gap-0.5 rounded-full border border-white/55 bg-white/55 p-1.5 shadow-[0_14px_38px_-10px_rgba(16,24,20,0.2)] backdrop-blur-xl">
         {MOBILE_NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
