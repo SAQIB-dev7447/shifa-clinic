@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TESTIMONIALS } from "@/data/clinicData";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function TestimonialSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const quoteRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -67,37 +67,37 @@ export default function TestimonialSection() {
     return () => clearInterval(timer);
   }, [isPaused, cycleTestimonial]);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartRef.current) return;
+    const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      cycleTestimonial(dx < 0 ? 1 : -1);
+    }
+  };
+
   return (
     <section
       ref={sectionRef}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="border-t border-[#e8ecea] bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="touch-pan-y select-none border-t border-[#e8ecea] bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-[1360px]">
         <div className="testimonial-reveal flex items-center justify-between gap-4">
           <span className="inline-flex items-center rounded-full border border-[#e2e8e5] bg-[#f7f9f8] px-4 py-1.5 text-[12px] font-medium text-[#3b4440]">
             Testimonial
           </span>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => cycleTestimonial(-1)}
-              aria-label="Previous testimonial"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#e2e7e4] bg-white text-[#141816] shadow-xs transition hover:border-[#10b981] hover:text-[#10b981]"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => cycleTestimonial(1)}
-              aria-label="Next testimonial"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#10b981] text-white shadow-sm transition hover:bg-[#059669]"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
 
         {/* Quote Mark */}
@@ -124,26 +124,6 @@ export default function TestimonialSection() {
                 — {activeTestimonial.role}
               </span>
             </p>
-            <div className="mt-4 flex items-center gap-2">
-              {TESTIMONIALS.map((t, idx) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-label={`View testimonial ${idx + 1}`}
-                  onClick={() => {
-                    if (idx !== testimonialIdx) {
-                      cycleTestimonial(idx > testimonialIdx ? 1 : -1);
-                      setTestimonialIdx(idx);
-                    }
-                  }}
-                  className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                    testimonialIdx === idx
-                      ? "w-7 bg-[#10b981]"
-                      : "w-2 bg-[#d5ddd9] hover:bg-[#a9b6b0]"
-                  }`}
-                />
-              ))}
-            </div>
           </div>
 
           <div className="flex flex-col items-end gap-2">

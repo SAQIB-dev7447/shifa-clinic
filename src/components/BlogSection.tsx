@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowRight, CornerDownRight } from "lucide-react";
+import { ArrowRight, CornerDownRight } from "lucide-react";
 import { BLOG_POSTS, BlogPost } from "@/data/clinicData";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,6 +16,7 @@ interface BlogSectionProps {
 export default function BlogSection({ onSelectPost }: BlogSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [offset, setOffset] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -91,6 +92,23 @@ export default function BlogSection({ onSelectPost }: BlogSectionProps) {
     return () => clearInterval(timer);
   }, [isPaused, handleCycle]);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartRef.current) return;
+    const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      handleCycle(dx < 0 ? 1 : -1);
+    }
+  };
+
   return (
     <section
       id="blog"
@@ -104,36 +122,19 @@ export default function BlogSection({ onSelectPost }: BlogSectionProps) {
           Our Insights
         </span>
 
-        <div className="blog-header-animate mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="blog-header-animate mt-5">
           <h2 className="max-w-3xl text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-[#141816] sm:text-4xl lg:text-[42px]">
             Gentle Homeopathic Care Ensures Deep
             <br className="hidden sm:block" /> Healing and Long-Lasting Immunity.
           </h2>
-
-          <div className="flex items-center gap-2.5 self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => handleCycle(-1)}
-              aria-label="Previous articles"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#e2e7e4] bg-white text-[#141816] shadow-xs transition hover:border-[#10b981] hover:text-[#10b981]"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleCycle(1)}
-              aria-label="Next articles"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#10b981] text-white shadow-sm transition hover:bg-[#059669]"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
 
-        {/* Cyclic Blog Carousel (1-card running carousel on mobile, 3-col on desktop) */}
+        {/* Cyclic Blog Carousel (touch-swipe + auto-running) */}
         <div
           ref={gridRef}
-          className="blog-grid mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="blog-grid mt-10 grid touch-pan-y select-none grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {visiblePosts.map((post, idx) => (
             <article
@@ -193,26 +194,6 @@ export default function BlogSection({ onSelectPost }: BlogSectionProps) {
                 </div>
               </div>
             </article>
-          ))}
-        </div>
-
-        {/* Carousel Dots */}
-        <div className="mt-6 flex items-center justify-center gap-2">
-          {BLOG_POSTS.map((p, idx) => (
-            <button
-              key={p.id}
-              type="button"
-              aria-label={`Show article ${idx + 1}`}
-              onClick={() => {
-                setOffset(idx);
-                requestAnimationFrame(() => animateSlide(1));
-              }}
-              className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                offset % BLOG_POSTS.length === idx
-                  ? "w-7 bg-[#10b981]"
-                  : "w-2 bg-[#d5ddd9] hover:bg-[#a9b6b0]"
-              }`}
-            />
           ))}
         </div>
 
